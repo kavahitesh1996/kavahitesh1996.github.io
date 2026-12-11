@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitesh Kava</title>
+<meta name="claude:search" content="Personal resume website styled as a school notebook. A brown kraft-paper cover with a handwritten name slip and a taped-on portrait photo, skill stickers and a yellow sticky note, then ruled pages with red margin notes: an index, about, a pasted report card with a distinction stamp, work, project chapters with pen doodles, and a pencil box of skills. Contact sits on the back cover beside a barcode. Also called a portfolio, CV site or developer homepage.">
+<meta name="description" content="Hitesh Kava, Open edX and Django engineer with 8+ years building e-learning platforms. Now Lead Engineer II at AppHelix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday with a smile: a resume that recruiters remember, still easy to scan
+   IDEA an Indian school notebook, fitting for someone who builds learning platforms: covered in brown paper, name slip, stickers, ruled pages
+   PICTURE the cover: a handwritten name slip, die-cut skill stickers and a taped sticky note on kraft paper
+   COLOUR kraft brown, white ruled paper, ballpoint blue, teacher's red, sticky-note yellow
+   TYPE Kalam (handwriting) + Hind Vadodara (print), both from the Indian Type Foundry
+   LAYOUT laptop: name slip left, stickers and sticky note right, ruled sheets below; phone: slip, stickers, note, then sheets */
+:root{color-scheme:light;--kraft:#b47c48;--paper:#fffef9;--rule:#cfdcf2;--rm:#ec8b8b;--ink:#1e2235;--mute:#5a6078;--pen:#2342b5;--red:#d33a3a;--tape:rgba(255,255,255,.55);--shadow:rgba(70,40,15,.28);--hand:Kalam,"Comic Sans MS",cursive;--print:"Hind Vadodara",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--print);overflow-x:clip;background-color:var(--kraft);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),repeating-linear-gradient(25deg,rgba(0,0,0,.035) 0 1px,transparent 1px 5px)}
+::selection{background:#ffe46b}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[id]{scroll-margin-top:24px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+
+.cover .wrap{display:grid;gap:56px;align-items:center;padding-block:clamp(56px,7vw,96px) clamp(48px,6vw,80px)}
+.label{position:relative;background:#fff;border-radius:20px;border:3px solid var(--pen);box-shadow:0 0 0 7px #fff,0 0 0 10px var(--pen),12px 14px 0 10px var(--shadow)}
+.slip{margin:0;padding:52px clamp(20px,3vw,36px) 32px;display:grid;gap:12px}
+.f{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:end;gap:12px}
+.f dt{font-size:15px;color:var(--mute);padding-bottom:6px}
+.f dd{margin:0;padding:0 4px 2px;font:400 clamp(20px,2vw,25px)/1.35 var(--hand);color:var(--pen);border-bottom:2px dotted #9fb0dc}
+.f.name{grid-template-columns:minmax(0,1fr);gap:0}
+.f.name dt{padding:0}
+.slip dl{margin:0}
+.idrow{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:24px;align-items:start;margin-top:10px}
+.fields{display:grid;gap:10px}
+.fields .f{grid-template-columns:minmax(0,1fr);gap:0}
+.fields .f dt{padding:0}
+.photo{position:relative;margin:4px 0 0;padding:6px;background:#fff;border:1px solid #e3e6ef;transform:rotate(-2.5deg);box-shadow:4px 5px 0 rgba(70,40,15,.22)}
+.photo::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-4deg);background:var(--tape);border:1px solid rgba(255,255,255,.7)}
+.crop{position:relative;overflow:hidden;aspect-ratio:3/4;background:#20202a}
+.crop img{position:absolute;max-width:none;width:333.33%;height:auto;left:-160.83%;top:-40.75%}
+h1{font:700 clamp(44px,6.4vw,92px)/1.1 var(--hand);margin:0}
+.star{position:absolute;top:-58px;right:-34px;width:118px;transform:rotate(12deg);filter:drop-shadow(5px 6px 0 var(--shadow))}
+.side{display:grid;gap:40px;justify-items:center}
+.stickers{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 20px}
+.stk{transform:rotate(var(--r,0deg));font:700 21px/1.1 var(--print);box-shadow:0 0 0 5px #fff,6px 7px 0 5px var(--shadow);transition:transform .2s}
+.stk:hover{transform:rotate(0deg) scale(1.06)}
+.stk.round{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--pen);color:#fff;font-size:22px}
+.stk.py{background:#ffd43b;color:#234a75;padding:14px 22px;border-radius:14px}
+.stk.dj{background:#0c4b33;color:#fff;padding:12px 26px;border-radius:999px}
+.stk.re{display:inline-flex;align-items:center;gap:9px;background:#20232a;color:#61dafb;padding:11px 20px 11px 16px;border-radius:14px}
+.stk.re svg{width:30px;height:30px;flex:none}
+.stk.tag{position:relative;background:#fff;color:var(--pen);font:400 21px/1.2 var(--hand);padding:10px 18px 10px 38px;border-radius:8px;box-shadow:6px 7px 0 var(--shadow)}
+.stk.tag::before{content:"";position:absolute;left:14px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--kraft);box-shadow:inset 0 0 0 2px #8f6036}
+.seal{width:124px;transform:rotate(-5deg);filter:drop-shadow(6px 7px 0 var(--shadow))}
+.postit{position:relative;max-width:520px;background:#ffe46b;padding:30px 28px 26px;transform:rotate(-1.5deg);box-shadow:7px 9px 0 var(--shadow)}
+.postit::before,.card::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(3deg);background:var(--tape);border:1px solid rgba(255,255,255,.7)}
+.postit p{font:400 clamp(19px,1.7vw,22px)/1.45 var(--hand);margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--pen);background:var(--pen);color:#fff;font:600 16px/1.2 var(--print);text-decoration:none;overflow-wrap:anywhere;transition:background .15s,transform .15s}
+.btn:hover{background:#1a3290;transform:translateY(-1px)}
+.btn.alt{background:transparent;color:var(--pen)}
+.btn.alt:hover{background:rgba(35,66,181,.08)}
+
+.pages{display:grid;gap:40px;padding-bottom:72px}
+.sheet{--m:92px;width:100%;max-width:1160px;margin-inline:auto;display:grid;grid-template-columns:var(--m) minmax(0,1fr);column-gap:24px;align-content:start;padding:32px clamp(16px,3.5vw,48px) 32px 0;line-height:32px;border-radius:4px;box-shadow:8px 10px 0 var(--shadow);background-color:var(--paper);background-image:linear-gradient(90deg,transparent calc(var(--m) + 10px),var(--rm) calc(var(--m) + 10px) calc(var(--m) + 12px),transparent calc(var(--m) + 12px)),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px)}
+.sheet>*{grid-column:2}
+.sheet>.mn{grid-column:1;margin:0;text-align:right;font:400 20px/32px var(--hand);color:var(--red)}
+.sheet p{margin:0 0 32px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:32px}
+h2{font:700 clamp(34px,4.4vw,52px)/64px var(--hand);color:var(--pen);margin:0;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:10px}
+h3{font:600 21px/32px var(--print);margin:0}
+.pg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px!important;font-size:13px;line-height:1;color:var(--mute)}
+.pg span{display:inline-flex;align-items:baseline;gap:6px;padding:6px 10px;border:1.5px solid #9fb0dc;border-radius:4px;background:var(--paper)}
+.pg b{font:400 17px/1 var(--hand);color:var(--pen);white-space:nowrap}
+
+.idx{width:100%;border-collapse:collapse;background:var(--paper);line-height:1.35;margin-bottom:32px}
+.idx th{font:600 14px var(--print);color:var(--pen);text-align:left;padding:8px 12px;border:1.5px solid #8ea2da;background:#eef2fb}
+.idx td{font:400 20px/1.3 var(--hand);color:var(--pen);padding:8px 12px;border:1.5px solid #8ea2da}
+.idx .n{width:3.5rem;text-align:center}
+.idx .rmk{color:var(--red)}
+.idx a{text-decoration:none}
+.idx a:hover{text-decoration:underline}
+
+.two{display:grid;gap:0 48px}
+.card{position:relative;align-self:start;margin:8px 0 32px;padding:26px 26px 18px;background:#fff;border:1px solid #e3e6ef;transform:rotate(1.2deg);box-shadow:5px 6px 0 rgba(70,40,15,.16);line-height:1.4}
+.card dl{margin:0;display:grid;gap:14px}
+.card dt{font-size:14px;color:var(--mute)}
+.card dd{margin:0;font:400 22px/1.3 var(--hand);color:var(--pen)}
+
+.rc{position:relative;margin:16px 0 32px;padding:24px clamp(14px,2.4vw,28px) 16px;background:#fff;border:2px solid var(--pen);border-radius:6px;transform:rotate(-.5deg);box-shadow:5px 6px 0 rgba(70,40,15,.16);line-height:1.45}
+.rc .who{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 140px 16px 0;font-size:15px;color:var(--mute)}
+.rc .who b{font:400 21px var(--hand);color:var(--pen);margin-left:6px}
+.stamp{position:absolute;top:-38px;right:-16px;width:140px;color:var(--red);opacity:.9;transform:rotate(-14deg)}
+.rcg{width:100%;border-collapse:collapse;font-size:16px}
+.rcg th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--pen)}
+.rcg td{padding:12px 10px;border-bottom:1px solid #d5dcef;vertical-align:top}
+.rcg tr:last-child td{border-bottom:0}
+.rcg .res{font-weight:600;white-space:nowrap}
+.rcg .rem{font:400 21px/1.2 var(--hand);color:var(--red);white-space:nowrap}
+
+.job{margin-bottom:32px}
+.job .sub{color:var(--mute);margin:0}
+.tk{list-style:none;margin:0;padding:0}
+.tk li{position:relative;padding-left:32px}
+.tk li::before{content:"";position:absolute;left:8px;top:7px;width:7px;height:14px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(40deg)}
+
+.proj{display:grid;gap:0 44px;margin-bottom:32px}
+.ph{display:flex;align-items:center;gap:14px}
+.doodle{flex:none;width:64px;height:64px;color:var(--pen)}
+.pn{font:700 clamp(30px,3.4vw,40px)/64px var(--hand);color:var(--pen)}
+.proj .full{color:var(--mute);margin:0}
+.proj .sum{margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+.chips li{padding:7px 12px;border:1.5px solid var(--pen);border-radius:999px;background:var(--paper);color:var(--pen);font-size:14px;line-height:1}
+.mine{font:400 21px/32px var(--hand);color:var(--red);margin:0!important}
+
+.grp{display:grid;gap:8px 24px;margin-bottom:32px}
+.grp h3{font:700 23px/32px var(--hand);color:var(--pen)}
+.pens{display:flex;flex-wrap:wrap;gap:12px 14px}
+.pencil{display:inline-flex;height:34px}
+.pencil::before{content:"";width:20px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#f19bb0 0 11px,#a7abb5 11px 13px,#d8dae0 13px 15px,#a7abb5 15px 17px,#d8dae0 17px 20px)}
+.pencil b{display:flex;align-items:center;padding:0 14px;background:linear-gradient(180deg,rgba(255,255,255,.22) 0 32%,rgba(255,255,255,0) 32% 68%,rgba(0,0,0,.14) 68%),var(--c);color:#fff;font:600 15px/1 var(--print);white-space:nowrap}
+.pencil::after{content:"";width:34px;background:linear-gradient(90deg,#efd3a6 0 66%,var(--c) 66%);clip-path:polygon(0 0,100% 50%,0 100%)}
+
+.back .wrap{display:grid;gap:40px 48px;align-items:end;padding-block:24px 80px}
+.addr{padding:40px clamp(20px,3vw,40px) 36px}
+.addr h2{text-decoration:none;font-size:clamp(32px,4vw,48px);line-height:1.15;margin-bottom:12px}
+.addr p{font-size:18px;margin:0}
+.bc{justify-self:end;width:min(100%,260px);padding:16px 18px 12px;background:#fff;text-align:center;box-shadow:6px 7px 0 var(--shadow)}
+.bc svg{display:block;width:100%;height:64px;fill:var(--ink)}
+.bc p{margin:8px 0 0;font-size:13px;line-height:1.4}
+
+@media(min-width:700px){.tk.cols{columns:2;column-gap:32px}.tk.cols li{break-inside:avoid}}
+@media(min-width:800px){.grp{grid-template-columns:12rem minmax(0,1fr);align-items:start}}
+@media(min-width:900px){.cover .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.back .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+@media(max-width:600px){.sheet{--m:18px;column-gap:18px;padding-right:16px}.sheet>.mn{grid-column:2;text-align:left}.stk.round{width:104px;height:104px;font-size:19px}.seal{width:116px}.star{width:96px;top:-48px;right:-6px}.rc .who{margin-right:92px}.stamp{width:104px;top:-30px;right:-10px}.rcg thead{display:none}.rcg,.rcg tbody,.rcg tr,.rcg td{display:block}.rcg tr{padding:8px 0;border-bottom:1px solid #d5dcef}.rcg tr:last-child{border-bottom:0}.rcg td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;text-align:right}.rcg td::before{content:attr(data-l);color:var(--mute);font-size:14px;text-align:left}.idx td{font-size:18px}.idx th,.idx td{padding:6px 8px}.bc{justify-self:start}.idrow{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stk,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="cover pad" id="top">
+  <div class="wrap">
+    <div class="label">
+      <div class="slip">
+        <dl class="f name"><dt>Name</dt><dd><h1>Hitesh Kava</h1></dd></dl>
+        <div class="idrow">
+          <figure class="photo"><div class="crop"><img src="photo.jpg" width="2000" height="1126" alt="Hitesh Kava smiling with arms crossed, beside a lake at night with lit palaces behind"></div></figure>
+          <dl class="fields">
+            <div class="f"><dt>Subject</dt><dd>Open edX and Django</dd></div>
+            <div class="f"><dt>Class</dt><dd>Lead Engineer II, 8+&nbsp;years</dd></div>
+            <div class="f"><dt>College</dt><dd>VGEC, Gandhinagar</dd></div>
+            <div class="f"><dt>Now at</dt><dd>AppHelix</dd></div>
+          </dl>
+        </div>
+      </div>
+      <svg class="star" viewBox="0 0 120 112" aria-hidden="true"><polygon points="60.0,4.0 75.9,38.2 113.3,42.7 85.7,68.3 92.9,105.3 60.0,87.0 27.1,105.3 34.3,68.3 6.7,42.7 44.1,38.2" fill="#d33a3a" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><text x="60" y="68" text-anchor="middle" fill="#fff" font-family="Hind Vadodara,sans-serif" font-weight="700" font-size="17">8+ yrs</text></svg>
+    </div>
+
+    <div class="side">
+      <div class="stickers" aria-label="Stickers">
+        <span class="stk round" style="--r:-8deg">Open<br>edX</span>
+        <span class="stk py" style="--r:6deg">Python</span>
+        <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Distinction twice"><polygon points="60.0,3.0 68.5,11.7 79.5,6.4 84.5,17.6 96.6,16.3 97.5,28.5 109.4,31.5 106.0,43.2 116.1,50.1 109.0,60.0 116.1,69.9 106.0,76.8 109.4,88.5 97.5,91.5 96.6,103.7 84.5,102.4 79.5,113.6 68.5,108.3 60.0,117.0 51.5,108.3 40.5,113.6 35.5,102.4 23.4,103.7 22.5,91.5 10.6,88.5 14.0,76.8 3.9,69.9 11.0,60.0 3.9,50.1 14.0,43.2 10.6,31.5 22.5,28.5 23.4,16.3 35.5,17.6 40.5,6.4 51.5,11.7" fill="#f2b705" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="60" r="43" fill="none" stroke="#7a4e00" stroke-width="1.5" stroke-dasharray="3 4"/><text x="60" y="58" text-anchor="middle" fill="#4a2f00" font-family="Hind Vadodara,sans-serif" font-weight="700" font-size="14">Distinction</text><text x="60" y="78" text-anchor="middle" fill="#4a2f00" font-family="Kalam,cursive" font-weight="700" font-size="18">× 2</text></svg>
+        <span class="stk dj" style="--r:5deg">Django</span>
+        <span class="stk re" style="--r:-6deg"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="2.2" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.3"><ellipse rx="10.5" ry="4"/><ellipse rx="10.5" ry="4" transform="rotate(60)"/><ellipse rx="10.5" ry="4" transform="rotate(120)"/></g></svg>React</span>
+        <span class="stk tag" style="--r:-3deg">Kodinar → Gandhinagar</span>
+      </div>
+      <div class="postit">
+        <p>Hi! I build e-learning platforms on Open edX and Django, from the theme a learner sees to the payments, video and sign-in behind it.</p>
+        <div class="ctas">
+          <a class="btn" href="mailto:kavahitesh143@gmail.com">Email me</a>
+          <a class="btn alt" href="https://in.linkedin.com/in/hitesh-kava-116834b2" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="pages pad">
+  <section class="sheet" id="index" aria-labelledby="h-index">
+    <div class="sh"><h2 id="h-index">Index</h2><p class="pg"><span>Date <b class="today"></b></span></p></div>
+    <div style="overflow-x:auto">
+      <table class="idx">
+        <thead><tr><th class="n">S. No.</th><th>Contents</th><th>Page</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td><a href="#about">About me</a></td><td>1</td><td class="rmk">From Kodinar</td></tr>
+          <tr><td class="n">2</td><td><a href="#education">Report card</a></td><td>2</td><td class="rmk">Distinction twice</td></tr>
+          <tr><td class="n">3</td><td><a href="#work">Work</a></td><td>3</td><td class="rmk">Lead Engineer II at AppHelix</td></tr>
+          <tr><td class="n">4</td><td><a href="#projects">Projects</a></td><td>4</td><td class="rmk">Three Open edX platforms</td></tr>
+          <tr><td class="n">5</td><td><a href="#skills">Pencil box</a></td><td>5</td><td class="rmk">22 skills</td></tr>
+          <tr><td class="n">6</td><td><a href="#contact">Contact</a></td><td>Back</td><td class="rmk">Write to me</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sheet" id="about" aria-labelledby="h-about">
+    <div class="sh"><h2 id="h-about">About me</h2><p class="pg"><span>Page <b>1</b></span><span>Date <b class="today"></b></span></p></div>
+    <p class="mn">Hello!</p>
+    <div class="two">
+      <div>
+        <p>I'm from Kodinar, studied Computer Engineering at VGEC Gandhinagar, and have spent 8+ years building e-learning platforms. I started at DRC Systems in Gandhinagar in February 2018 and am now Lead Engineer II at AppHelix.</p>
+        <p>My speciality is the Open edX ecosystem and Django: scalable e-learning architectures with Django REST Framework, secure payment gateway integrations and well-tuned MySQL databases. I also design multi-server architectures and handle server deployment on AWS. At DRC Systems I was Technical Lead for a major government project that delivered a large-scale digital education initiative.</p>
+      </div>
+      <div class="card">
+        <dl>
+          <div><dt>Based in</dt><dd>Gandhinagar, India</dd></div>
+          <div><dt>Hometown</dt><dd>Kodinar, Gujarat</dd></div>
+          <div><dt>Speaks</dt><dd>Gujarati, Hindi, English</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="education" aria-labelledby="h-edu">
+    <div class="sh"><h2 id="h-edu">Report card</h2><p class="pg"><span>Page <b>2</b></span><span>Date <b class="today"></b></span></p></div>
+    <div class="rc">
+      <p class="who"><span>Student<b>Hitesh Kava</b></span><span>Result<b>Distinction</b></span></p>
+      <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="arc" d="M18,70 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Hind Vadodara,sans-serif" font-size="13" font-weight="700" fill="currentColor" letter-spacing="1"><textPath href="#arc">PASSED WITH DISTINCTION ★</textPath></text><path d="M52 71l12 12 24-28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="overflow-x:auto">
+        <table class="rcg">
+          <thead><tr><th>Exam</th><th>Institution</th><th>Years</th><th>Result</th><th>Remarks</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Exam">BE, Computer Engineering</td><td data-l="Institution">VGEC, Gandhinagar</td><td data-l="Years">Jul 2014 – May 2018</td><td data-l="Result" class="res">7.56 CGPA</td><td data-l="Remarks" class="rem">Distinction</td></tr>
+            <tr><td data-l="Exam">12th, Science</td><td data-l="Institution">Gyan Bharati School, Junagadh</td><td data-l="Years">Jun 2012 – Apr 2014</td><td data-l="Result" class="res">71.07%</td><td data-l="Remarks" class="rem">Distinction</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="work" aria-labelledby="h-work">
+    <div class="sh"><h2 id="h-work">Work</h2><p class="pg"><span>Page <b>3</b></span><span>Date <b class="today"></b></span></p></div>
+    <p class="mn">Now</p>
+    <div class="job">
+      <h3>AppHelix</h3>
+      <p class="sub">Lead Engineer II</p>
+      <ul class="tk">
+        <li>Build features for a large Open edX platform across Django services and React micro-frontends, including subscriptions, credentials and the learner dashboard</li>
+        <li>Trace production issues to their root cause with Datadog logs and traces, then ship the fix through code review, CI and a check on staging</li>
+      </ul>
+    </div>
+    <p class="mn">Feb 2018</p>
+    <div class="job">
+      <h3>DRC System Pvt. Ltd, Gandhinagar</h3>
+      <p class="sub">Sr. Associate</p>
+      <ul class="tk">
+        <li>Built scalable e-learning architectures on Open edX with Django REST Framework</li>
+        <li>Integrated secure payment gateways, including PayTabs</li>
+        <li>Optimised MySQL databases for large platforms</li>
+        <li>Technical Lead for a major government project delivering a large-scale digital education initiative</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sheet" id="projects" aria-labelledby="h-proj">
+    <div class="sh"><h2 id="h-proj">Projects</h2><p class="pg"><span>Page <b>4</b></span><span>Date <b class="today"></b></span></p></div>
+
+    <p class="mn">Ch. 1</p>
+    <article class="proj">
+      <div>
+        <div class="ph">
+          <svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-40 32 32)"><rect x="30" y="27" width="12" height="10" fill="currentColor" opacity=".25" stroke="none"/><rect x="16" y="25" width="26" height="14" rx="2"/><path d="M16 32H6M6 26v12M42 32h6M48 32h12M22 25v5M28 25v5M34 25v5"/></g></svg>
+          <h3 class="pn">RISE</h3>
+        </div>
+        <p class="full">Rapid Immunization Skill Enhancement</p>
+        <p class="sum">A MOOC platform that gives doctors medical training.</p>
+        <ul class="chips"><li>Open edX</li><li>Django</li><li>AWS S3</li><li>Multilingual</li></ul>
+      </div>
+      <div>
+        <ul class="tk cols">
+          <li>Admins create roles and assign them to any user</li>
+          <li>Supervisors follow their learners' progress and comment on courses</li>
+          <li>Admins send surveys to any learner or role</li>
+          <li>One active login per user</li>
+          <li>Content in multiple languages</li>
+        </ul>
+        <p class="mine">My part: the survey module, S3 video upload and a custom profile page.</p>
+      </div>
+    </article>
+
+    <p class="mn">Ch. 2</p>
+    <article class="proj">
+      <div>
+        <div class="ph">
+          <svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M58 28H32a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h16l8 7v-7h2a4 4 0 0 0 4-4V32a4 4 0 0 0-4-4z" fill="#fffef9"/><text x="21" y="27" font-size="15" text-anchor="middle" fill="currentColor" stroke="none" font-family="Kalam,cursive" font-weight="700">A</text><text x="45" y="45" font-size="17" text-anchor="middle" fill="currentColor" stroke="none">ع</text></svg>
+          <h3 class="pn">KKUX</h3>
+        </div>
+        <p class="sum">A MOOC platform in Arabic and English.</p>
+        <ul class="chips"><li>Open edX</li><li>Programs</li><li>PayTabs</li><li>Arabic and English</li></ul>
+      </div>
+      <ul class="tk cols">
+        <li>Admins build programs from several courses</li>
+        <li>Learners enrol in a whole program or a single course</li>
+        <li>A program certificate once every course in it is complete</li>
+        <li>A comprehensive theme for a consistent look and feel</li>
+        <li>PayTabs payment gateway for payments in Saudi riyals</li>
+      </ul>
+    </article>
+
+    <p class="mn">Ch. 3</p>
+    <article class="proj">
+      <div>
+        <div class="ph">
+          <svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="32" r="11"/><circle cx="18" cy="32" r="4"/><path d="M29 32h29M50 32v8M57 32v6"/></svg>
+          <h3 class="pn">HPE India</h3>
+        </div>
+        <p class="sum">A customised, white-labelled Open edX platform for Hewlett Packard Enterprise.</p>
+        <ul class="chips"><li>Open edX</li><li>SSO</li><li>Reports</li><li>White label</li></ul>
+      </div>
+      <ul class="tk cols">
+        <li>Theme integration and white labelling for the HPE brand</li>
+        <li>Reviews and ratings for courses and instructors</li>
+        <li>Progress reports by course and subsection, with date and time filters and downloads</li>
+        <li>Custom Events module that links courses to events</li>
+        <li>Custom Learning Paths that bundle courses, add third-party courses and set priorities</li>
+        <li>Single sign-on with HPE SSO</li>
+        <li>One catalogue for courses from the LMS, edx.org, Udemy and other Open edX sites</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="sheet" id="skills" aria-labelledby="h-skills">
+    <div class="sh"><h2 id="h-skills">Pencil box</h2><p class="pg"><span>Page <b>5</b></span><span>Date <b class="today"></b></span></p></div>
+    <div class="grp"><h3>Languages</h3><div class="pens" style="--c:#2342b5"><span class="pencil"><b>Python</b></span><span class="pencil"><b>JavaScript</b></span><span class="pencil"><b>jQuery</b></span><span class="pencil"><b>React</b></span></div></div>
+    <div class="grp"><h3>Platform</h3><div class="pens" style="--c:#2b2f45"><span class="pencil"><b>Open edX</b></span><span class="pencil"><b>Django</b></span><span class="pencil"><b>Django REST Framework</b></span></div></div>
+    <div class="grp"><h3>Front end</h3><div class="pens" style="--c:#c8373a"><span class="pencil"><b>HTML</b></span><span class="pencil"><b>CSS</b></span><span class="pencil"><b>Micro-frontends</b></span></div></div>
+    <div class="grp"><h3>Data and cloud</h3><div class="pens" style="--c:#23805a"><span class="pencil"><b>MySQL</b></span><span class="pencil"><b>MongoDB</b></span><span class="pencil"><b>AWS S3</b></span><span class="pencil"><b>AWS EC2</b></span><span class="pencil"><b>Datadog</b></span></div></div>
+    <div class="grp"><h3>Integrations</h3><div class="pens" style="--c:#b85c12"><span class="pencil"><b>Payment gateways</b></span><span class="pencil"><b>PayTabs</b></span><span class="pencil"><b>Single sign-on</b></span></div></div>
+    <div class="grp"><h3>Architecture</h3><div class="pens" style="--c:#6b3fa0"><span class="pencil"><b>System design</b></span><span class="pencil"><b>Multi-server setups</b></span><span class="pencil"><b>Server deployment</b></span><span class="pencil"><b>Docker</b></span></div></div>
+  </section>
+</main>
+
+<footer class="back pad" id="contact">
+  <div class="wrap">
+    <div class="label addr">
+      <h2>Have a role or a project in mind?</h2>
+      <p>Write to me, call me, or send a message on LinkedIn. I'm based in Gandhinagar, India.</p>
+      <div class="ctas">
+        <a class="btn" href="mailto:kavahitesh143@gmail.com">kavahitesh143@gmail.com</a>
+        <a class="btn alt" href="tel:+917043503027">+91 70435 03027</a>
+        <a class="btn alt" href="https://in.linkedin.com/in/hitesh-kava-116834b2" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- To offer your resume as a download, put resume.pdf in this folder and uncomment the next line:
+        <a class="btn alt" href="resume.pdf" download>Download resume</a>
+        -->
+      </div>
+    </div>
+    <div class="bc">
+      <svg id="barcode" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p>© 2026 Hitesh Kava</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const d=new Date();
+  const two=n=>String(n).padStart(2,'0');
+  const today=two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear();
+  document.querySelectorAll('.today').forEach(e=>{e.textContent=today});
+
+  const bc=document.getElementById('barcode');
+  let s=20180201;
+  const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  let x=0,bars='';
+  while(x<196){const w=1+Math.floor(rnd()*3);if(rnd()>.42)bars+=`<rect x="${x}" y="0" width="${w}" height="60"/>`;x+=w+1}
+  bc.innerHTML=bars;
+}
+</script>
+</body>
+</html>
